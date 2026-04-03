@@ -1,0 +1,140 @@
+docker pull image:tags
+    if you dont mention tag the dafault tag latest is considered
+    to pull docker image
+
+docker image
+    to see the images in my machine
+
+to craete container
+    docker run image/containerId
+
+this is to see the containers which are running
+C:\Users\user>docker ps 
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+this is to see all the containers in your machine
+C:\Users\user>docker ps -a
+CONTAINER ID   IMAGE         COMMAND       CREATED              STATUS                      PORTS     NAMES
+b0c858a7c02a   ubuntu        "/bin/bash"   About a minute ago   Exited (0) 31 seconds ago             affectionate_elbakyan
+f45277600e0b   hello-world   "/hello"      2 minutes ago        Exited (0) 2 minutes ago              silly_kepler
+
+
+to start and stop an exiting container
+C:\Users\user>docker start b0c858a7c02a or the name given by docker
+b0c858a7c02a
+
+C:\Users\user>docker stop b0c858a7c02a
+b0c858a7c02a
+
+to satrt in interactive way docker start -ai nameGivenByDocker or id
+
+C:\Users\user>docker images
+                                                                                                                                        i Info →   U  In Use
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest   452a468a4bf9       25.9kB         9.49kB    U
+ubuntu:latest        186072bba1b2        119MB         31.7MB    U
+
+
+rm is used to remove images and rmi is used to remove containers
+C:\Users\user>dokcer rmi 452a468a4bf9
+'dokcer' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\user>docker rmi 452a468a4bf9
+Error response from daemon: conflict: unable to delete 452a468a4bf9 (must be forced) - image is being used by stopped container f45277600e0b
+
+C:\Users\user>docker ps -a
+CONTAINER ID   IMAGE         COMMAND       CREATED         STATUS                     PORTS     NAMES
+b0c858a7c02a   ubuntu        "/bin/bash"   9 minutes ago   Exited (0) 2 minutes ago             affectionate_elbakyan
+f45277600e0b   hello-world   "/hello"      9 minutes ago   Exited (0) 9 minutes ago             silly_kepler
+
+C:\Users\user>docker rm f45277600e0b
+f45277600e0b
+
+C:\Users\user>docker rmi 452a468a4bf9
+Untagged: hello-world:latest
+Deleted: sha256:452a468a4bf985040037cb6d5392410206e47db9bf5b7278d281f94d1c2d0931
+
+C:\Users\user>docker ps -a
+CONTAINER ID   IMAGE     COMMAND       CREATED         STATUS                     PORTS     NAMES
+b0c858a7c02a   ubuntu    "/bin/bash"   9 minutes ago   Exited (0) 2 minutes ago             affectionate_elbakyan
+
+C:\Users\user>
+
+port binding in docker
+C:\Users\user>docker run --name mysqlf -e MYSQL_ROOT_PASSWORD=my -p3306:3306 -d mysql
+-p hostPort:ContainerPort
+
+crating a container inside a network
+
+C:\Users\user>docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+bf1b4b4e139f   bridge    bridge    local
+6ec5df6ae8a4   host      host      local
+c4657bd836a3   none      null      local
+
+C:\Users\user>docker network create mongoNet
+fda24da46aedf9db0f5a95a8ad2498a5992a940c7e67862e1c8265636568ea36
+
+C:\Users\user>docker run -d ^
+More? --name mongo ^
+More? --network mongoNet ^
+More? -p27017:27017 ^
+More? -e MONGO_INITDB_ROOT_USERNAME=root ^
+More? -e MONGO_INITDB_ROOT_PASSWORD=example ^
+More? mongo:latest
+
+PS C:\Users\user\docker> docker network rm mongoNet
+mongoNet
+
+PS C:\Users\user\docker> docker volume create myvolume
+myvolume
+PS C:\Users\user\docker> docker volume ls
+DRIVER    VOLUME NAME
+local     00b86d0f1c8eec3a627db3502754207d05b44001bcd82647680a2048f9c481d9  
+local     5da90c7790225b371fa0c20acf6366d30bc208cc34d3e47c4c5c5e572ffccefb  
+local     25f141a936aab107978c742556120248499191df5ec770127898879d3ec0ae74  
+local     037ca9f62428553ed6b331e5bb467f9f59b331e9f4beef3b15f18c84321b6307  
+local     445bd37df6f538e7ab2e2aeddb74d719e8aeabbcf0e2ac16f07fd4ad4e9c76e7  
+local     407825dd509ed76327c3140eabb78a7c2cd2b2f05e8407e5c663d3d6512ade6c  
+local     adnan
+local     c890bbdcc491abe476fe608b65bad1552aacae3b9e2bfc340fdc4301eb29b4d4  
+local     ca5c1ab7618873ff095f62e0ad3605e1adfedee75a5b60eb2f611f7e27e29ab2  
+local     e8ffe4ae41483153e6a8368d00c5e8d08274912ca39b1ac12b6bda79bd4d0ae5  
+local     fa6065a478b150ae2079f94dd9062bedc68f9b58ee40e968f17b34c89771543e  
+PS C:\Users\user\docker> 
+
+it will create a new volume and attach to the container
+docker run -v new-volume:/test/data -it ubuntu
+root@202bb5596bcc:/# exit
+exit
+PS C:\Users\user\docker> 
+
+ docker run -v /test/data -it ubuntu
+root@a1f023da5a8c:/# exit
+exit
+
+this is called anonymous volume (temp storage) since no name given
+
+in this type the volume are managed by os
+PS C:\Users\user\docker> docker run -it -v C:\Users\user\docker\dockerData:/test/data ubuntu
+
+but in the above it is done by container
+
+docker volume prune
+WARNING! This will remove anonymous local volumes not used by at least one container.
+Are you sure you want to continue? [y/N] y
+Deleted Volumes:
+445bd37df6f538e7ab2e2aeddb74d719e8aeabbcf0e2ac16f07fd4ad4e9c76e7
+e8ffe4ae41483153e6a8368d00c5e8d08274912ca39b1ac12b6bda79bd4d0ae5
+037ca9f62428553ed6b331e5bb467f9f59b331e9f4beef3b15f18c84321b6307
+00b86d0f1c8eec3a627db3502754207d05b44001bcd82647680a2048f9c481d9
+fa6065a478b150ae2079f94dd9062bedc68f9b58ee40e968f17b34c89771543e
+ca5c1ab7618873ff095f62e0ad3605e1adfedee75a5b60eb2f611f7e27e29ab2
+5da90c7790225b371fa0c20acf6366d30bc208cc34d3e47c4c5c5e572ffccefb
+c890bbdcc491abe476fe608b65bad1552aacae3b9e2bfc340fdc4301eb29b4d4
+25f141a936aab107978c742556120248499191df5ec770127898879d3ec0ae74
+407825dd509ed76327c3140eabb78a7c2cd2b2f05e8407e5c663d3d6512ade6c
+
+Total reclaimed space: 1.041GB
+PS C:\Users\user\docker> 

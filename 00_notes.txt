@@ -1,0 +1,90 @@
+it works in my application problem
+
+CLI problem because some command will work only in some plateform not in other
+
+what is a container
+    it is nothing but a bundle which has the programme and its dependencies
+    and the best thing is these containers are os independent
+
+    these containers have separte environment which means you can build applicationin which one thing in wokring in node v16 and the other one is wokring in v20 this thing is possible
+
+what is docker image
+    it is an executable file whicj helps us build containers
+    it is class(of container) and the actual containers are object derived from the class
+    this is what makes docker portable and light weight
+    you can share very easily and replicate
+
+    it is nothing but a snapshot of the environment(or container)
+
+    tags are nothing but they are like variants and version
+
+docker demon 
+    it is nothing it is the one which does all the job of craeting container etc
+
+-d is used to run a container in detached mode
+
+by default each container has a separte file and port binded to them
+
+
+C:\Users\user>docker ps -a
+CONTAINER ID   IMAGE       COMMAND                  CREATED              STATUS                    PORTS                 NAMES
+ae913296e3f2   mysql:8.0   "docker-entrypoint.s…"   About a minute ago   Up About a minute         3306/tcp, 33060/tcp   some-mysqla
+f2ff1e97e87d   mysql       "docker-entrypoint.s…"   4 minutes ago        Up 4 minutes              3306/tcp, 33060/tcp   some-mysql
+b0c858a7c02a   ubuntu      "/bin/bash"              20 hours ago         Exited (0) 20 hours ago                         affectionate_elbakyan
+
+look at this the port given or not the port of our computer but the ports of the container
+
+and you can also bind your host machine port to the container port and the process is called port binding
+
+C:\Users\user>docker run --name mysqlf -e MYSQL_ROOT_PASSWORD=my -p3306:3306 -d mysql
+-phostPort:ContainerPort
+
+trouble shooting
+docker logs id
+docker exec -it containerId /bin/bash or sh
+
+in virtual machine the combine both the application layer and os but in docker it virtualizes only application layer not the os
+
+it is made for linux
+in other os h/w -> os -> hypervisor (in windows WSL) -> docker
+here the hypervisor is build or activated by docker desktop
+
+docker network
+basically what it does is it craetes a network in which in you deploy your container they can talk to each other without any ports or something like that
+
+what is docker compose
+    the thing here is we craete a .yaml -> docker compose and -> terminal
+
+    so it makes our job easier because your now writing commands in a higher level with extra abstraction
+
+Yaml file structure
+services:
+    nameWhichYouWantToGive:
+        image:NameOfTheImage
+        ports:   
+
+# here no need for you to expicitly tell the network here by default it will create a network and then run these conatiners
+
+when you down your .yaml the dafault container which was craeted also  get destroyed
+
+Dockerizing the application
+
+app -> image -> container
+dockerFile
+    we can have multiple run command in dockerFile but only one cmd command
+
+FROM we use to define dependencies
+COPY we used to tell the path
+ENV for environment etc
+
+docker volume 
+basically the thing is we can create an extra space in the host machine and store all the data of the container there 
+
+you can use one space for multiple container
+and you can also manage this space  via host machine or container
+
+you can also craete you own volumn which is known as named volume
+
+So basically this is the melting bridge is used when When you want your containers to talk to each other without anything and you can establish a connexion between your network and the external world via a port binding and we have two types of bridge 1 is default bridge and another one is custom bridge the positive thing about custom bridges you can give specific rules to particular bridge
+
+Look there are three types of networks in Docker the 1st one is bridge network Which we discussed earlier and the second one is host network host network uses the same thing Same network configuration of your machine it does not have any ip address because it is using the ip address of the machine itself then we have null network When you want to isolate the entire network from the Machine and don't want the container inside it talk to each other you go with the null When you want your container to talk to each other but not with the computer by default you go with default and you want your containers to talk to the host machine directly without anything you go with host you don't want your containers to talk with anyone you go with Null 
